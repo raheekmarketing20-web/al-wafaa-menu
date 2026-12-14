@@ -1,0 +1,1326 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منيو مشويات الوفاء | أصل المشويات والطواجن الفلاحي</title>
+    <!-- استدعاء خطوط عربية تراثية وعصرية من Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Rakkas&family=Tajawal:wght@500;700;800&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome للأيقونات -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        wafaa: {
+                            orange: '#F59E0B',        // برتقالي اللوجو المشرق
+                            flame: '#EA580C',         // برتقالي ناري متوسط
+                            red: '#B91C1C',           // أحمر طوبي/عنابي اللوجو
+                            deepRed: '#991B1B',       // أحمر داكن عميق
+                            beigeLight: '#EFE0C9',    // خلفية بيج/رملي دافئ
+                            creamCard: '#FFFBF5',     // لون الكروت الكريمي النظيف
+                            wheatPattern: '#D6BC96',  // لون نقشة السنابل الفلاحية
+                            espresso: '#3E2723',      // بني داكن للنصوص
+                            warmBrown: '#5D4037',     // بني دافئ للتفاصيل
+                        }
+                    },
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                        tajawal: ['Tajawal', 'sans-serif'],
+                        rakkas: ['Rakkas', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Cairo', 'Tajawal', sans-serif;
+            background-color: #EFE0C9;
+            color: #3E2723;
+            overflow-x: hidden;
+        }
+
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* خلفية السنابل الفلاحية البيج المفضلة للعميل مع ملمس ورقي ناعم */
+        .wheat-heritage-bg {
+            background-color: #EFE0C9;
+            background-image: 
+                radial-gradient(rgba(185, 28, 28, 0.03) 1px, transparent 0),
+                url("data:image/svg+xml,%3Csvg width='72' height='96' viewBox='0 0 72 96' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23D2B68E' fill-opacity='0.52'%3E%3Cpath d='M36 10 C32 16 32 22 36 27 C40 22 40 16 36 10 Z'/%3E%3Cpath d='M34 26 C27 24 23 28 24 34 C29 35 33 31 34 26 Z'/%3E%3Cpath d='M38 26 C45 24 49 28 48 34 C43 35 39 31 38 26 Z'/%3E%3Cpath d='M34 37 C27 35 23 39 24 45 C29 46 33 42 34 37 Z'/%3E%3Cpath d='M38 37 C45 35 49 39 48 45 C43 46 39 42 38 37 Z'/%3E%3Cellipse cx='36' cy='68' rx='4.5' ry='8'/%3E%3Cellipse cx='12' cy='24' rx='4' ry='7'/%3E%3Cellipse cx='60' cy='24' rx='4' ry='7'/%3E%3C/g%3E%3C/svg%3E");
+            background-size: 24px 24px, 72px 96px;
+        }
+
+        /* خلفية الهيدر الغنية بنقشة السنابل الكثيفة */
+        .hero-wheat-banner {
+            background: linear-gradient(180deg, #F5E8D3 0%, #E8D3B3 55%, #EFE0C9 100%);
+            position: relative;
+        }
+        .hero-wheat-banner::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg width='64' height='84' viewBox='0 0 64 84' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23C9AA7E' fill-opacity='0.62'%3E%3Cpath d='M32 6 C28 12 28 17 32 22 C36 17 36 12 32 6 Z'/%3E%3Cpath d='M30 21 C23 19 19 23 20 29 C25 30 29 26 30 21 Z'/%3E%3Cpath d='M34 21 C41 19 45 23 44 29 C39 30 35 26 34 21 Z'/%3E%3Cpath d='M30 32 C23 30 19 34 20 40 C25 41 29 37 30 32 Z'/%3E%3Cpath d='M34 32 C41 30 45 34 44 40 C39 41 35 37 34 32 Z'/%3E%3Cellipse cx='32' cy='60' rx='4' ry='7'/%3E%3C/g%3E%3C/svg%3E");
+            mask-image: linear-gradient(to bottom, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.6) 75%, rgba(0,0,0,0.15) 100%);
+            -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.6) 75%, rgba(0,0,0,0.15) 100%);
+            pointer-events: none;
+        }
+
+        /* الشريط الزخرفي الهندسي التراثي (مثلثات ونقاط حمراء وبرتقالية) */
+        .wafaa-geometric-border {
+            height: 24px;
+            width: 100%;
+            background-color: #FFFBF5;
+            background-image: url("data:image/svg+xml,%3Csvg width='120' height='24' viewBox='0 0 120 24' xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='120' height='24' fill='%23FFFBF5'/%3E%3Cpolygon points='14,3 25,21 3,21' fill='none' stroke='%23B91C1C' stroke-width='2.6' stroke-linejoin='round'/%3E%3Cpolygon points='14,10 19,18 9,18' fill='%23F59E0B'/%3E%3Ccircle cx='32' cy='7' r='2.3' fill='%23B91C1C'/%3E%3Ccircle cx='35' cy='13' r='2.3' fill='%23EA580C'/%3E%3Ccircle cx='32' cy='19' r='2.3' fill='%23B91C1C'/%3E%3Cpolygon points='45,3 67,3 56,21' fill='none' stroke='%23EA580C' stroke-width='2.6' stroke-linejoin='round'/%3E%3Cpolygon points='51,6 61,6 56,14' fill='%23B91C1C'/%3E%3Ccircle cx='74' cy='7' r='2.3' fill='%23F59E0B'/%3E%3Ccircle cx='71' cy='13' r='2.3' fill='%23B91C1C'/%3E%3Ccircle cx='74' cy='19' r='2.3' fill='%23F59E0B'/%3E%3Cpolygon points='92,3 103,21 81,21' fill='%23B91C1C'/%3E%3Cpolygon points='92,10 97,18 87,18' fill='%23FFFBF5'/%3E%3Ccircle cx='111' cy='8' r='2.2' fill='%23EA580C'/%3E%3Ccircle cx='111' cy='16' r='2.2' fill='%23B91C1C'/%3E%3C/svg%3E");
+            background-repeat: repeat-x;
+            background-size: 120px 24px;
+            border-top: 2px solid rgba(185, 28, 28, 0.28);
+            border-bottom: 2px solid rgba(185, 28, 28, 0.28);
+            animation: borderSlide 22s linear infinite;
+        }
+
+        @keyframes borderSlide {
+            from { background-position: 0 0; }
+            to { background-position: 240px 0; }
+        }
+
+        /* تدرج اللوجو الناري الأصلي */
+        .wafaa-flame-gradient {
+            background: linear-gradient(180deg, #F59E0B 0%, #EA580C 50%, #B91C1C 100%);
+        }
+
+        /* حركة طفو ناعمة وتوهج دافئ للوجو */
+        @keyframes floatSlow {
+            0%, 100% {
+                filter: drop-shadow(0 10px 20px rgba(234, 88, 12, 0.22));
+                transform: translateY(0px);
+            }
+            50% {
+                filter: drop-shadow(0 16px 28px rgba(185, 28, 28, 0.34));
+                transform: translateY(-6px);
+            }
+        }
+        .animate-float-slow {
+            animation: floatSlow 4s ease-in-out infinite;
+        }
+
+        /* شريط الأخبار المتحرك العلوي */
+        @keyframes marqueeScroll {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(50%); }
+        }
+        .marquee-track {
+            display: flex;
+            width: max-content;
+            animation: marqueeScroll 28s linear infinite;
+        }
+        .marquee-track:hover {
+            animation-play-state: paused;
+        }
+
+        /* جزيئات الجمر المتطاير الناعم */
+        @keyframes emberFloat {
+            0% {
+                transform: translateY(0) translateX(0) scale(0.7);
+                opacity: 0;
+            }
+            30% {
+                opacity: 0.75;
+            }
+            100% {
+                transform: translateY(-140px) translateX(18px) scale(1.15);
+                opacity: 0;
+            }
+        }
+        .ember-spark {
+            position: absolute;
+            bottom: 8px;
+            border-radius: 50%;
+            background: radial-gradient(circle, #F59E0B 0%, #EA580C 65%, transparent 100%);
+            pointer-events: none;
+            animation: emberFloat linear infinite;
+        }
+
+        /* بخار الطواجن الفخارية الساخنة */
+        @keyframes steamRise {
+            0% { transform: translateY(0) scale(0.9); opacity: 0.25; }
+            50% { transform: translateY(-6px) scale(1.15); opacity: 0.85; }
+            100% { transform: translateY(-12px) scale(0.9); opacity: 0.25; }
+        }
+        .animate-steam-line {
+            animation: steamRise 2.4s ease-in-out infinite;
+        }
+
+        /* تمايل سعف النخيل والسنابل الفلاحية */
+        @keyframes palmGentleSway {
+            0%, 100% { transform: rotate(-2.5deg); }
+            50% { transform: rotate(2.5deg); }
+        }
+        .animate-palm-sway {
+            transform-origin: bottom center;
+            animation: palmGentleSway 5.5s ease-in-out infinite;
+        }
+
+        /* ظهور متدرج للكروت عند التمرير */
+        .reveal-card {
+            opacity: 0;
+            transform: translateY(20px) scale(0.98);
+            transition: all 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal-card.visible {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        /* كارت الصنف الدافئ */
+        .wafaa-dish-card {
+            background: linear-gradient(155deg, #FFFBF5 0%, #F9EFE0 100%);
+            border: 1.5px solid rgba(214, 188, 150, 0.95);
+            transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.28s ease, border-color 0.28s ease;
+        }
+        .wafaa-dish-card:hover {
+            transform: translateY(-5px);
+            border-color: #EA580C;
+            box-shadow: 0 14px 28px -8px rgba(185, 28, 28, 0.16), 0 0 0 2px rgba(245, 158, 11, 0.22);
+        }
+
+        /* أنيميشن نبض عند الإضافة */
+        @keyframes popBounce {
+            0%, 100% { transform: scale(1); }
+            45% { transform: scale(1.15); }
+            75% { transform: scale(0.95); }
+        }
+        .animate-pop {
+            animation: popBounce 0.35s ease-out;
+        }
+    </style>
+</head>
+<body class="wheat-heritage-bg relative min-h-screen pb-28">
+
+    <!-- شريط التنويهات العلوي المتحرك (Ticker Bar) -->
+    <div class="bg-wafaa-deepRed text-amber-100 py-2 overflow-hidden border-b border-amber-400/30 relative z-30">
+        <div class="marquee-track flex items-center gap-8 text-xs sm:text-sm font-extrabold whitespace-nowrap px-4">
+            <span>🔥 مشويات على الفحم</span>
+            <span class="text-amber-400">•</span>
+            <span>🏺 طواجن فخار فلاحي</span>
+            <span class="text-amber-400">•</span>
+            <span>🍗 فراخ طازة يومياً</span>
+            <span class="text-amber-400">•</span>
+            <span>🚚 خدمة التوصيل السريع</span>
+            <span class="text-amber-400">•</span>
+            <span>🧈 سمن بلدي أصلي 100%</span>
+            <span class="text-amber-400">•</span>
+            <!-- تكرار السطر لضمان استمرارية الحركة بسلاسة -->
+            <span>🔥 مشويات على الفحم</span>
+            <span class="text-amber-400">•</span>
+            <span>🏺 طواجن فخار فلاحي</span>
+            <span class="text-amber-400">•</span>
+            <span>🍗 فراخ طازة يومياً</span>
+            <span class="text-amber-400">•</span>
+            <span>🚚 خدمة التوصيل السريع</span>
+            <span class="text-amber-400">•</span>
+            <span>🧈 سمن بلدي أصلي 100%</span>
+            <span class="text-amber-400">•</span>
+        </div>
+    </div>
+
+    <!-- الشريط الهندسي التراثي العلوي -->
+    <div class="wafaa-geometric-border relative z-30"></div>
+
+    <!-- الهيدر الرئيسي (Hero Section) بتخطيط شبكي متجاوب يمنع أي تداخل -->
+    <header class="hero-wheat-banner overflow-hidden z-10 shadow-md">
+        <!-- حاوية الجمر المتطاير الناعم -->
+        <div id="embers-container" class="absolute inset-0 overflow-hidden pointer-events-none"></div>
+
+        <!-- سعف نخيل فلاحي يتمايل بنعومة في الجانبين -->
+        <svg class="w-24 sm:w-40 h-auto text-[#C4A070]/45 absolute bottom-2 right-0 animate-palm-sway pointer-events-none" viewBox="0 0 120 100" fill="currentColor">
+            <path d="M10,100 Q40,40 110,20 Q70,50 45,100 Z"/>
+            <path d="M25,100 Q60,55 118,50 Q75,70 55,100 Z"/>
+            <path d="M0,100 Q20,30 85,5 Q50,40 30,100 Z"/>
+        </svg>
+        <svg class="w-24 sm:w-40 h-auto text-[#C4A070]/40 absolute bottom-2 left-0 -scale-x-100 animate-palm-sway pointer-events-none" style="animation-delay: 1.5s;" viewBox="0 0 120 100" fill="currentColor">
+            <path d="M10,100 Q40,40 110,20 Q70,50 45,100 Z"/>
+            <path d="M25,100 Q60,55 118,50 Q75,70 55,100 Z"/>
+        </svg>
+
+        <div class="max-w-6xl mx-auto px-4 py-8 sm:py-12 relative z-10">
+            <!-- شبكة متجاوبة من 12 عمود (7 لليمين + 5 لليسار) لضمان عدم تداخل العناصر نهائياً -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                
+                <!-- العمود الأيمن/الرئيسي: اللوجو الأصلي + اسم المطعم + الوصف + زر التصفح -->
+                <div class="lg:col-span-7 flex flex-col items-center lg:items-start text-center lg:text-right">
+                    <div class="flex flex-col sm:flex-row items-center gap-5 mb-5">
+                        <!-- حاوية اللوجو الأصلي المرفوع على imgbb -->
+                        <div class="animate-float-slow bg-white rounded-3xl p-3 shadow-xl border-2 border-amber-300/80 w-32 h-32 sm:w-36 sm:h-36 flex items-center justify-center shrink-0 overflow-hidden">
+                            <img 
+                                src="https://i.ibb.co/Z6brYVvk/416845771-768803935264709-1741387373033881551-n.jpg" 
+                                alt="شعار مطعم مشويات الوفاء" 
+                                class="w-full h-full object-contain rounded-2xl"
+                                onerror="this.onerror=null; this.src='https://placehold.co/200x200/FFFBF5/B91C1C?text=الوفاء';"
+                            >
+                        </div>
+
+                        <div>
+                            <div class="inline-flex items-center gap-1.5 bg-wafaa-red/10 text-wafaa-red border border-wafaa-red/25 px-3 py-1 rounded-full text-xs font-extrabold mb-2">
+                                <span>🌾</span>
+                                <span>من قلب الريف المصري</span>
+                            </div>
+                            <h1 class="font-rakkas text-5xl sm:text-6xl text-transparent bg-clip-text bg-gradient-to-b from-wafaa-flame via-wafaa-red to-wafaa-deepRed drop-shadow-[0_2px_2px_rgba(255,255,255,0.85)] leading-tight">
+                                مشويات الوفاء
+                            </h1>
+                            <p class="text-base sm:text-lg font-black text-wafaa-red mt-1">
+                                أصل المشويات والطواجن الفلاحي
+                            </p>
+                        </div>
+                    </div>
+
+                    <p class="text-base sm:text-lg font-extrabold text-wafaa-warmBrown max-w-xl leading-relaxed mb-6">
+                        كرم الضيافة الفلاحي وأصل المشويات على الفحم.. طعم زمان في كل لقمة
+                    </p>
+
+                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3">
+                        <a href="#menu-nav" class="wafaa-flame-gradient inline-flex items-center gap-2.5 text-white font-black text-base px-7 py-3.5 rounded-2xl shadow-[0_10px_24px_rgba(185,28,28,0.32)] hover:scale-[1.03] active:scale-[0.98] transition transform border border-white/30">
+                            <span>تصفح منيو الوفاء</span>
+                            <i class="fa-solid fa-fire-flame-curved text-amber-200 animate-pulse"></i>
+                        </a>
+                        <button onclick="openCartDrawer()" class="bg-wafaa-creamCard hover:bg-white text-wafaa-espresso font-extrabold text-sm sm:text-base px-5 py-3.5 rounded-2xl border-2 border-wafaa-wheatPattern shadow-sm flex items-center gap-2 transition">
+                            <span>🧺</span>
+                            <span>سلة طلباتك</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- العمود الأيسر: بطاقة العنوان وأرقام التواصل والطلب السريع -->
+                <div class="lg:col-span-5">
+                    <div class="bg-wafaa-creamCard/95 backdrop-blur-xs border-2 border-wafaa-wheatPattern rounded-3xl p-5 sm:p-6 shadow-lg space-y-4">
+                        <div class="flex items-center justify-between border-b border-dashed border-wafaa-wheatPattern pb-3">
+                            <span class="font-black text-wafaa-red text-base flex items-center gap-2">
+                                <i class="fa-solid fa-store text-wafaa-flame"></i>
+                                <span>فرع مشويات الوفاء</span>
+                            </span>
+                            <span class="inline-flex items-center gap-1.5 bg-emerald-100 text-emerald-800 text-xs font-extrabold px-2.5 py-1 rounded-full">
+                                <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
+                                مفتوح للطلبات
+                            </span>
+                        </div>
+
+                        <!-- العنوان -->
+                        <div class="flex items-start gap-3 text-right">
+                            <span class="w-10 h-10 rounded-xl wafaa-flame-gradient text-white flex items-center justify-center shrink-0 shadow-xs mt-0.5">
+                                <i class="fa-solid fa-location-dot text-base"></i>
+                            </span>
+                            <div>
+                                <div class="text-xs font-extrabold text-wafaa-red">العنوان:</div>
+                                <div class="text-sm font-black text-wafaa-espresso leading-snug">
+                                    شارع المستشفى النموذجي - بحري بجوار جمعية الشبان المسلمين
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- أرقام التليفون -->
+                        <div class="space-y-2">
+                            <div class="text-xs font-extrabold text-wafaa-warmBrown">للطلبات السريعة والحجز:</div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                                <a href="tel:01022245696" class="flex items-center justify-center gap-2 bg-wafaa-red hover:bg-wafaa-deepRed text-white py-2.5 px-3 rounded-xl transition font-extrabold text-sm shadow-xs" dir="ltr">
+                                    <i class="fa-solid fa-phone text-xs text-amber-300"></i>
+                                    <span>01022245696</span>
+                                </a>
+                                <a href="tel:01022245787" class="flex items-center justify-center gap-2 bg-wafaa-red hover:bg-wafaa-deepRed text-white py-2.5 px-3 rounded-xl transition font-extrabold text-sm shadow-xs" dir="ltr">
+                                    <i class="fa-solid fa-phone text-xs text-amber-300"></i>
+                                    <span>01022245787</span>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- زر واتساب سريع -->
+                        <a href="https://wa.me/201022245696?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D9%85%D8%B4%D9%88%D9%8A%D8%A7%D8%AA%20%D8%A7%D9%84%D9%88%D9%81%D8%A7%D8%A1%D8%8C%20%D8%AD%D8%A7%D8%A8%D8%A8%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%B7%D9%84%D8%A8" target="_blank" rel="noopener noreferrer" class="w-full bg-[#25D366] hover:bg-[#1EBE5D] text-white font-black text-sm py-3 px-4 rounded-xl shadow-sm flex items-center justify-center gap-2 transition">
+                            <i class="fa-brands fa-whatsapp text-lg"></i>
+                            <span>تواصل مباشر عبر واتساب</span>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </header>
+
+    <!-- الشريط الهندسي التراثي الفاصل تحت الهيدر -->
+    <div class="wafaa-geometric-border relative z-20 shadow-xs"></div>
+
+    <!-- شريط التنقل الثابت للأقسام + البحث العربي الذكي + الفلاتر السريعة -->
+    <nav id="menu-nav" class="sticky top-0 z-30 bg-[#F7ECE0]/95 backdrop-blur-md border-b-2 border-wafaa-wheatPattern shadow-md transition-all">
+        <div class="max-w-6xl mx-auto px-3 sm:px-6 pt-3 pb-2.5">
+            <!-- صف البحث والفلاتر السريعة -->
+            <div class="flex flex-col md:flex-row items-stretch md:items-center gap-2.5 mb-3">
+                <!-- مربع البحث الفوري -->
+                <div class="relative flex-1">
+                    <i class="fa-solid fa-magnifying-glass absolute right-3.5 top-1/2 -translate-y-1/2 text-wafaa-red"></i>
+                    <input 
+                        type="text" 
+                        id="search-input" 
+                        placeholder="ابحث عن أكلتك المفضلة (كفتة، طرب، صينية، حمام، طاجن...)" 
+                        class="w-full bg-white border-2 border-wafaa-wheatPattern focus:border-wafaa-flame focus:ring-2 focus:ring-wafaa-orange/20 rounded-xl py-2 pr-10 pl-9 text-sm text-wafaa-espresso placeholder-wafaa-warmBrown/50 outline-none transition font-bold"
+                    >
+                    <button id="clear-search" class="hidden absolute left-3 top-1/2 -translate-y-1/2 text-wafaa-red/70 hover:text-wafaa-red" aria-label="مسح البحث">
+                        <i class="fa-solid fa-circle-xmark"></i>
+                    </button>
+                </div>
+
+                <!-- أزرار الفلاتر الذكية -->
+                <div id="quick-filters" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+                    <button onclick="setQuickFilter('all')" data-filter="all" class="quick-filter-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-extrabold transition border wafaa-flame-gradient text-white border-transparent shadow-xs">
+                        الكل
+                    </button>
+                    <button onclick="setQuickFilter('popular')" data-filter="popular" class="quick-filter-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-extrabold transition border bg-white text-wafaa-espresso border-wafaa-wheatPattern hover:border-wafaa-flame">
+                        🔥 الأكثر طلباً
+                    </button>
+                    <button onclick="setQuickFilter('trays')" data-filter="trays" class="quick-filter-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-extrabold transition border bg-white text-wafaa-espresso border-wafaa-wheatPattern hover:border-wafaa-flame">
+                        🍽️ عروض الصواني
+                    </button>
+                    <button onclick="setQuickFilter('sandwiches')" data-filter="sandwiches" class="quick-filter-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-extrabold transition border bg-white text-wafaa-espresso border-wafaa-wheatPattern hover:border-wafaa-flame">
+                        🥙 السندوتشات
+                    </button>
+                    <button onclick="setQuickFilter('claypots')" data-filter="claypots" class="quick-filter-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-extrabold transition border bg-white text-wafaa-espresso border-wafaa-wheatPattern hover:border-wafaa-flame">
+                        🏺 طواجن وفخار
+                    </button>
+                </div>
+            </div>
+
+            <!-- شريط تبويبات الأقسام الأفقي -->
+            <div id="category-tabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+                <!-- يتم توليد الأزرار ديناميكياً عبر JS -->
+            </div>
+        </div>
+    </nav>
+
+    <!-- المحتوى الرئيسي للمنيو -->
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 pt-6 relative z-10">
+        <!-- رسالة في حالة عدم وجود نتائج بحث -->
+        <div id="no-results" class="hidden text-center py-14 bg-wafaa-creamCard rounded-3xl border-2 border-dashed border-wafaa-flame my-6 shadow-sm">
+            <div class="text-5xl mb-3">🏺</div>
+            <h3 class="text-xl font-black text-wafaa-red mb-1">مفيش صنف مطابق لبحثك حالياً</h3>
+            <p class="text-sm text-wafaa-warmBrown mb-4 font-semibold">جرب تبحث باسم تاني أو ارجع لكل أصناف منيو الوفاء</p>
+            <button onclick="resetAllFilters()" class="wafaa-flame-gradient text-white px-6 py-2.5 rounded-xl text-sm font-extrabold hover:opacity-95 transition shadow">
+                عرض كل المنيو
+            </button>
+        </div>
+
+        <!-- حاوية أقسام المنيو -->
+        <div id="menu-sections" class="space-y-12">
+            <!-- يتم بناء الأقسام والأطباق ديناميكياً هنا -->
+        </div>
+    </main>
+
+    <!-- تذييل الصفحة (Footer) باللوجو الأصلي والهوية التراثية -->
+    <footer class="mt-16 bg-wafaa-espresso text-wafaa-beigeLight pt-12 pb-28 relative z-10">
+        <div class="wafaa-geometric-border w-full absolute top-0 left-0"></div>
+        <div class="max-w-5xl mx-auto px-4 pt-4 text-center flex flex-col items-center">
+            <!-- اللوجو الأصلي في الفوتر -->
+            <div class="bg-white rounded-3xl p-2.5 shadow-lg border-2 border-amber-300/80 w-24 h-24 flex items-center justify-center mb-4 overflow-hidden">
+                <img 
+                    src="https://i.ibb.co/Z6brYVvk/416845771-768803935264709-1741387373033881551-n.jpg" 
+                    alt="شعار مطعم مشويات الوفاء" 
+                    class="w-full h-full object-contain rounded-2xl"
+                    onerror="this.onerror=null; this.src='https://placehold.co/150x150/FFFBF5/B91C1C?text=الوفاء';"
+                >
+            </div>
+
+            <h2 class="font-rakkas text-5xl text-transparent bg-clip-text bg-gradient-to-b from-wafaa-orange to-wafaa-flame mb-2">
+                مشويات الوفاء
+            </h2>
+            <p class="text-sm text-amber-100/90 mb-5 font-bold">
+                أصل المشويات والأكل الفلاحي بالسمن البلدي • طعم يشرفك في كل عزومة
+            </p>
+            <div class="flex flex-wrap justify-center gap-3 text-sm mb-6">
+                <a href="tel:01022245696" class="flex items-center gap-2 wafaa-flame-gradient text-white px-4 py-2 rounded-xl transition font-extrabold shadow">
+                    <i class="fa-solid fa-phone-volume text-amber-200"></i>
+                    <span dir="ltr">01022245696</span>
+                </a>
+                <a href="tel:01022245787" class="flex items-center gap-2 wafaa-flame-gradient text-white px-4 py-2 rounded-xl transition font-extrabold shadow">
+                    <i class="fa-solid fa-phone-volume text-amber-200"></i>
+                    <span dir="ltr">01022245787</span>
+                </a>
+            </div>
+            <p class="text-xs text-amber-100/70">
+                جميع الأسعار بالجنيه المصري (ج.م) • شارع المستشفى النموذجي - بحري بجوار جمعية الشبان المسلمين
+            </p>
+        </div>
+    </footer>
+
+    <!-- شريط السلة العائم أسفل الشاشة -->
+    <div id="floating-cart-bar" class="fixed bottom-4 inset-x-0 z-40 px-4 transition-all duration-300 translate-y-28 opacity-0 pointer-events-none">
+        <div class="max-w-2xl mx-auto">
+            <button onclick="openCartDrawer()" class="w-full bg-gradient-to-r from-wafaa-red via-[#A31919] to-wafaa-deepRed text-white border-2 border-wafaa-orange rounded-2xl p-3.5 sm:px-6 shadow-[0_12px_32px_rgba(62,39,35,0.45)] flex items-center justify-between hover:scale-[1.01] active:scale-[0.99] transition">
+                <div class="flex items-center gap-3">
+                    <div class="relative wafaa-flame-gradient text-white w-11 h-11 rounded-xl flex items-center justify-center text-xl border border-white/40 shadow-inner">
+                        <span>🧺</span>
+                        <span id="cart-badge-count" class="absolute -top-2 -right-2 bg-white text-wafaa-red text-xs font-black w-5 h-5 rounded-full flex items-center justify-center shadow">0</span>
+                    </div>
+                    <div class="text-right">
+                        <div class="font-black text-sm sm:text-base">سلة طلباتك</div>
+                        <div class="text-xs text-amber-200 font-bold">اضغط لمراجعة الأصناف وإرسال الطلب</div>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2 bg-black/25 px-3.5 py-2 rounded-xl border border-wafaa-orange/50">
+                    <span id="cart-bar-total" class="font-black text-base sm:text-lg text-amber-300">0 ج.م</span>
+                    <i class="fa-solid fa-chevron-left text-xs text-amber-300"></i>
+                </div>
+            </button>
+        </div>
+    </div>
+
+    <!-- نافذة السلة الجانبية (Cart Slide-Over Drawer) -->
+    <div id="cart-drawer-backdrop" onclick="closeCartDrawer()" class="fixed inset-0 bg-wafaa-espresso/65 backdrop-blur-xs z-50 hidden opacity-0 transition-opacity duration-300"></div>
+    <aside id="cart-drawer" class="fixed top-0 left-0 h-full w-full max-w-md bg-wafaa-beigeLight z-50 shadow-2xl transform -translate-x-full transition-transform duration-300 flex flex-col border-r-4 border-wafaa-flame">
+        <!-- رأس السلة -->
+        <div class="wafaa-flame-gradient text-white p-4 sm:p-5 flex items-center justify-between shadow-md">
+            <div class="flex items-center gap-2.5">
+                <span class="text-2xl">🧺</span>
+                <div>
+                    <h2 class="font-black text-lg sm:text-xl leading-tight">سلة طلباتك</h2>
+                    <span class="text-xs text-amber-100 font-bold">مشويات الوفاء • سفرة عامرة بالخير</span>
+                </div>
+            </div>
+            <button onclick="closeCartDrawer()" class="w-9 h-9 rounded-xl bg-white/20 hover:bg-white/30 flex items-center justify-center text-white transition" aria-label="إغلاق السلة">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+        </div>
+
+        <!-- محتوى السلة القابل للتمرير -->
+        <div class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-5 wheat-heritage-bg">
+            <!-- قائمة الأصناف المختارة -->
+            <div id="cart-items-container" class="space-y-3">
+                <!-- يتم ملؤها ديناميكياً -->
+            </div>
+
+            <!-- نموذج بيانات العميل وطريقة الطلب -->
+            <div id="order-form-section" class="bg-wafaa-creamCard rounded-2xl p-4 border-2 border-wafaa-wheatPattern space-y-3 shadow-xs">
+                <h3 class="font-black text-wafaa-red text-sm flex items-center gap-2">
+                    <i class="fa-solid fa-clipboard-list text-wafaa-flame"></i>
+                    <span>طريقة الطلب وبيانات الاستلام</span>
+                </h3>
+
+                <!-- اختيار طريقة الطلب: توصيل دليفري / استلام أو داخل المطعم -->
+                <div class="grid grid-cols-2 gap-2 bg-wafaa-beigeLight p-1.5 rounded-xl border border-wafaa-wheatPattern">
+                    <label class="cursor-pointer">
+                        <input type="radio" name="order-type" value="توصيل دليفري" checked class="peer hidden">
+                        <div class="text-center py-2 px-2 rounded-lg text-xs font-extrabold text-wafaa-espresso peer-checked:bg-wafaa-red peer-checked:text-white transition">
+                            🛵 توصيل دليفري
+                        </div>
+                    </label>
+                    <label class="cursor-pointer">
+                        <input type="radio" name="order-type" value="استلام / داخل المطعم" class="peer hidden">
+                        <div class="text-center py-2 px-2 rounded-lg text-xs font-extrabold text-wafaa-espresso peer-checked:bg-wafaa-red peer-checked:text-white transition">
+                            🍽️ استلام / داخل المطعم
+                        </div>
+                    </label>
+                </div>
+
+                <div>
+                    <input type="text" id="customer-name" placeholder="الاسم الكريم (اختياري)" class="w-full bg-white border border-wafaa-wheatPattern rounded-xl px-3.5 py-2 text-sm focus:border-wafaa-flame outline-none font-bold">
+                </div>
+                <div>
+                    <input type="text" id="customer-address" placeholder="العنوان بالتفصيل أو رقم الترابيزة (اختياري)" class="w-full bg-white border border-wafaa-wheatPattern rounded-xl px-3.5 py-2 text-sm focus:border-wafaa-flame outline-none font-bold">
+                </div>
+                <div>
+                    <textarea id="order-notes" rows="2" placeholder="ملاحظات للشيف (تسوية زيادة، طحينة زيادة، بدون شطة...)" class="w-full bg-white border border-wafaa-wheatPattern rounded-xl px-3.5 py-2 text-sm focus:border-wafaa-flame outline-none resize-none font-bold"></textarea>
+                </div>
+            </div>
+        </div>
+
+        <!-- تذييل السلة وأزرار الإرسال -->
+        <div class="bg-white border-t-2 border-wafaa-wheatPattern p-4 sm:p-5 space-y-2.5 shadow-[0_-4px_20px_rgba(62,39,35,0.08)]">
+            <div class="flex items-center justify-between text-base sm:text-lg font-black text-wafaa-espresso">
+                <span>إجمالي الحساب:</span>
+                <span id="drawer-total-price" class="text-wafaa-red text-2xl">0 ج.م</span>
+            </div>
+
+            <!-- زر إرسال الطلب عبر واتساب -->
+            <button onclick="sendWhatsAppOrder()" class="w-full bg-[#25D366] hover:bg-[#1EBE5D] text-white font-black py-3.5 px-4 rounded-xl shadow-lg flex items-center justify-center gap-2.5 transition transform active:scale-98">
+                <i class="fa-brands fa-whatsapp text-2xl"></i>
+                <span>إرسال الطلب عبر واتساب</span>
+            </button>
+
+            <!-- زر نسخ نص الطلب + أزرار الاتصال المباشر -->
+            <div class="grid grid-cols-3 gap-2 pt-1">
+                <button onclick="copyOrderText()" class="flex items-center justify-center gap-1 bg-wafaa-beigeLight hover:bg-wafaa-wheatPattern/60 text-wafaa-espresso font-extrabold py-2 px-2 rounded-xl text-xs transition border border-wafaa-wheatPattern">
+                    <i class="fa-regular fa-copy text-wafaa-red"></i>
+                    <span>نسخ الطلب</span>
+                </button>
+                <a href="tel:01022245696" class="flex items-center justify-center gap-1 bg-wafaa-beigeLight hover:bg-wafaa-wheatPattern/60 text-wafaa-espresso font-extrabold py-2 px-2 rounded-xl text-xs transition border border-wafaa-wheatPattern" dir="ltr">
+                    <i class="fa-solid fa-phone text-wafaa-red text-[10px]"></i>
+                    <span>01022245696</span>
+                </a>
+                <a href="tel:01022245787" class="flex items-center justify-center gap-1 bg-wafaa-beigeLight hover:bg-wafaa-wheatPattern/60 text-wafaa-espresso font-extrabold py-2 px-2 rounded-xl text-xs transition border border-wafaa-wheatPattern" dir="ltr">
+                    <i class="fa-solid fa-phone text-wafaa-red text-[10px]"></i>
+                    <span>01022245787</span>
+                </a>
+            </div>
+        </div>
+    </aside>
+
+    <!-- إشعار منبثق (Toast Notification) -->
+    <div id="toast-box" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 bg-wafaa-espresso text-amber-200 border-2 border-wafaa-flame px-5 py-3 rounded-2xl shadow-2xl flex items-center gap-2.5 text-sm font-extrabold opacity-0 pointer-events-none transition-all duration-300 -translate-y-4">
+        <span class="text-lg">🔥</span>
+        <span id="toast-message">تمت الإضافة للسلة</span>
+    </div>
+
+    <script>
+        /**
+         * بيانات المنيو الكاملة لمطعم مشويات الوفاء (جميع الأقسام والأصناف والأسعار)
+         */
+        const menuData = [
+            {
+                id: 'cat-grills',
+                title: 'المشويات',
+                icon: '🔥',
+                note: 'الأصناف شاملة السلطات والخبز',
+                subtitle: 'مشويات بلدي وضاني على الفحم بتتبيلة الوفاء السرية',
+                items: [
+                    { id: 'g1', name: 'تمن كفته', desc: 'من اللحمه البلدي', price: 119, tag: 'الأكثر طلباً', popular: true },
+                    { id: 'g2', name: 'تمن كفته', desc: 'من اللحمه الضاني', price: 137 },
+                    { id: 'g3', name: 'تمن طرب', desc: 'ملفوف بالمنديل الرقيق', price: 158 },
+                    { id: 'g4', name: 'ربع مشكل لحم بلدي', desc: 'تشكيلة مشويات لحم بلدي على الفحم', price: 248, tag: 'الأكثر طلباً', popular: true },
+                    { id: 'g5', name: 'ربع كباب عجالي', desc: 'من قطعية الفلتو اللحم البلدي', price: 258 },
+                    { id: 'g6', name: 'ربع طرب', desc: 'ملفوف بالمنديل الرقيق', price: 294 },
+                    { id: 'g7', name: 'ربع مشكل ضاني', desc: 'تشكيلة مشويات ضاني على الفحم', price: 368 },
+                    { id: 'g8', name: 'ربع كباب ضاني', desc: 'كباب ضاني طازج على الفحم', price: 388 },
+                    { id: 'g9', name: 'ربع ريش ضاني', desc: 'من أطرا جزء في الخروف', price: 388, tag: 'مميز' }
+                ]
+            },
+            {
+                id: 'cat-trays',
+                title: 'الصواني',
+                icon: '🍽️',
+                isFeastSection: true,
+                banner: '✨ اسأل على عروض الصواني • ولائم الوفاء للعزومات واللمات ✨',
+                items: [
+                    { id: 't1', name: 'صنية الصحاب تكفي 3 أفراد', desc: '3 وراك مع رز', price: 349, tag: 'عروض الصواني', isTray: true },
+                    { id: 't2', name: 'صنية العز تكفي 4 أفراد', desc: 'فرخه مع رز', price: 414, tag: 'عروض الصواني', isTray: true },
+                    { id: 't3', name: 'صنية اللمة تكفي 5 أفراد', desc: 'فرخه الاربع ونص كفته بلدي مع رز', price: 864, tag: 'الأكثر طلباً', popular: true, isTray: true },
+                    { id: 't4', name: 'صنية البركة تكفي من 7 لـ 10 أفراد', desc: 'جوز حمام و نص كفته و 10 صوابع محشي وفرخه مع رز', price: 1632, tag: 'عروض الصواني', isTray: true }
+                ]
+            },
+            {
+                id: 'cat-chicken',
+                title: 'الفراخ الطازة',
+                icon: '🍗',
+                note: 'الاصناف شاملة السلطات والخبز',
+                items: [
+                    { id: 'c1', name: 'ربع فرخه ورك', desc: 'شاملة السلطات والخبز', price: 88 },
+                    { id: 'c2', name: 'ربع فرخه صدر', desc: 'شاملة السلطات والخبز', price: 107 },
+                    { id: 'c3', name: 'فرخه فحم', desc: 'فرخة كاملة على الفحم شاملة السلطات والخبز', price: 328, tag: 'الأكثر طلباً', popular: true }
+                ]
+            },
+            {
+                id: 'cat-baladi',
+                title: 'وجبات اللحوم البلدي',
+                icon: '🏺',
+                isClayPot: true,
+                subtitle: 'طواجن فخار ولحمة بلدي بالسمن البلدي الأصلي',
+                items: [
+                    { id: 'b1', name: 'طاجن ورق عنب بالكوارع', desc: 'طاجن فخار سخن بالخلطة المصرية والكوارع', price: 249, tag: 'طواجن وفخار', claypot: true },
+                    { id: 'b2', name: 'وجبة لحمه محمره بالسمن البلدي والارز', desc: 'لحم بلدي محمر بالسمن البلدي مع الأرز', price: 258, tag: 'الأكثر طلباً', popular: true },
+                    { id: 'b3', name: 'طاجن لحمه باميه بالأرز', desc: 'طاجن بامية باللحم البلدي في الفرن مع الأرز', price: 314, tag: 'طواجن وفخار', claypot: true },
+                    { id: 'b4', name: 'طاجن لحمه بسله بالارز', desc: 'طاجن بسلة باللحم البلدي في الفرن مع الأرز', price: 314, tag: 'طواجن وفخار', claypot: true }
+                ]
+            },
+            {
+                id: 'cat-lamb-oven',
+                title: 'الفرن الضاني',
+                icon: '🍖',
+                isClayPot: true,
+                subtitle: 'تسوية هادئة في الفرن الفلاحي لطعم دايب',
+                items: [
+                    { id: 'lo1', name: 'طلب رقبه ضاني', desc: 'رقبة ضاني مطهوة ببطء في الفرن', price: 298, tag: 'طواجن وفخار', claypot: true },
+                    { id: 'lo2', name: 'طلب ترويقه', desc: 'قطعة من ضلع الخروف', price: 299 },
+                    { id: 'lo3', name: 'وجبة الاوزي الضاني', desc: 'قطعة من كتف الخروف', price: 388, tag: 'مميز' },
+                    { id: 'lo4', name: 'وجبة الموزه الضاني', desc: 'موزة ضاني محمرة بتتبيلة الوفاء', price: 488, tag: 'الأكثر طلباً', popular: true }
+                ]
+            },
+            {
+                id: 'cat-pigeon-pans',
+                title: 'الحمام وطاسة السمن البلدي',
+                icon: '🍳',
+                subtitle: 'أكلات بلدي أصيلة بالسمن البلدي الفلاحي',
+                items: [
+                    { id: 'pp1', name: 'حمام محشي فريك', desc: 'حمام بلدي محشي فريك ومتحمر بالسمن البلدي', price: 249, tag: 'الأكثر طلباً', popular: true },
+                    { id: 'pp2', name: 'طلب كبده ضاني', desc: 'طاسة السمن البلدي', price: 218 },
+                    { id: 'pp3', name: 'ربع مخاصي وكلاوي ضاني', desc: 'طاسة السمن البلدي', price: 228 }
+                ]
+            },
+            {
+                id: 'cat-saver',
+                title: 'ركن التوفير',
+                icon: '🌾',
+                isFeastSection: true,
+                subtitle: 'وجبات تشبّع وتوفّر من خير الوفاء',
+                items: [
+                    { id: 'sv1', name: 'وجبة التوفير', desc: 'نص فرخه فحم أو شواية + رز + خضار', price: 218, tag: 'توفير' },
+                    { id: 'sv2', name: 'بوكس الكفتة', desc: 'عدد 5 سندوتشات كفته بلدي', price: 238, tag: 'الأكثر طلباً', popular: true }
+                ]
+            },
+            {
+                id: 'cat-sandwiches',
+                title: 'السندوتشات',
+                icon: '🥙',
+                subtitle: 'عيش طازة محمّص مليان خير',
+                items: [
+                    { id: 's1', name: 'رغيف الفراخ', desc: 'قطع فراخ مشوية متبلة في عيش طازة', price: 48, tag: 'السندوتشات', isSandwich: true },
+                    { id: 's2', name: 'رغيف الكفته البلدي', desc: 'كفتة لحم بلدي مشوية على الفحم', price: 49, tag: 'السندوتشات', isSandwich: true },
+                    { id: 's3', name: 'رغيف الكبده الضاني', desc: 'كبدة ضاني بلدي بالسمن البلدي', price: 68, tag: 'السندوتشات', isSandwich: true },
+                    { id: 's4', name: 'رغيف حواوشي ضاني', desc: 'حواوشي لحم ضاني متبل ومقرمش', price: 98, tag: 'السندوتشات', isSandwich: true }
+                ]
+            },
+            {
+                id: 'cat-mahashi',
+                title: 'المحاشي',
+                icon: '🌿',
+                subtitle: 'محاشي بيتي بخلطة الست المصرية',
+                items: [
+                    { id: 'm1', name: 'طبق محشي مشكل', desc: 'تشكيلة محاشي بيتي ساخنة', price: 59 },
+                    { id: 'm2', name: 'طبق ورق عنب', desc: 'ورق عنب بالخلطة المصرية الأصيلة', price: 59 },
+                    { id: 'm3', name: 'طبق ممبار', desc: 'ممبار بلدي محشي ومتحمر', price: 88, tag: 'الأكثر طلباً', popular: true }
+                ]
+            },
+            {
+                id: 'cat-sides',
+                title: 'أطباق جانبية',
+                icon: '🍚',
+                subtitle: 'أرز مفلفل، ملوخية خضرا في الفخار، وشوربة دافية',
+                items: [
+                    { id: 'sd1', name: 'طبق شوربة لسان عصفور', desc: 'شوربة دافئة غنية', price: 34 },
+                    { id: 'sd2', name: 'طبق خضار فاصوليا', desc: 'فاصوليا مطبوخة بالصلصة البيتي', price: 38 },
+                    { id: 'sd3', name: 'طبق رز أبيض', desc: 'أرز أبيض مفلفل بالسمن البلدي', price: 38 },
+                    { id: 'sd4', name: 'طبق بسمتي', desc: 'أرز بسمتي مبهر', price: 48 },
+                    { id: 'sd5', name: 'طبق ملوخيه', desc: 'ملوخية خضراء بطشة التوم والكزبرة', price: 48 },
+                    { id: 'sd6', name: 'طبق خضار بسله', desc: 'بسلة بالجزر مطبوخة على أصولها', price: 48 },
+                    { id: 'sd7', name: 'طبق خضار باميه', desc: 'بامية بالصلصة الطازجة', price: 58 },
+                    { id: 'sd8', name: 'رز بالخلطه', desc: 'رز + كبده محمره', price: 68 },
+                    { id: 'sd9', name: 'شوربه كوارع', desc: 'شوربة كوارع بلدي دسمة ومغذية', price: 99 }
+                ]
+            },
+            {
+                id: 'cat-salads',
+                title: 'السلطات',
+                icon: '🥗',
+                subtitle: 'سلطات ومخللات تفتح النفس',
+                items: [
+                    { id: 'sl1', name: 'طحينة', desc: 'سلطة طحينة بالخل والليمون والتوابل', price: 14 },
+                    { id: 'sl2', name: 'سلطة', desc: 'سلطة خضراء بلدي طازجة', price: 14 },
+                    { id: 'sl3', name: 'طماطم مخلل', desc: 'طماطم متبلة بالدقة والتوم', price: 18 },
+                    { id: 'sl4', name: 'بذنجان مخلل', desc: 'باذنجان مخلل بالدقة الفلاحي', price: 19 },
+                    { id: 'sl5', name: 'بابا غنوج', desc: 'باذنجان مشوي بالطحينة والزيت', price: 19 }
+                ]
+            },
+            {
+                id: 'cat-drinks',
+                title: 'المشروبات',
+                icon: '🫖',
+                subtitle: 'شاي في الخمسينة وقهوة على أصولها',
+                items: [
+                    { id: 'd1', name: 'مياه معدنية', desc: 'زجاجة مياه معدنية باردة', price: 10 },
+                    { id: 'd2', name: 'شاي فتلة', desc: 'شاي ساخن مظبوط', price: 14 },
+                    { id: 'd3', name: 'حاجة ساقعة', desc: 'مشروبات غازية مثلجة', price: 19 },
+                    { id: 'd4', name: 'بن محوج', desc: 'قهوة تركي محوجة على أصولها', price: 19 },
+                    { id: 'd5', name: 'بن ساده', desc: 'قهوة تركي سادة', price: 19 },
+                    { id: 'd6', name: 'بن فرنساوي', desc: 'قهوة فرنساوي باللبن غنية', price: 24 }
+                ]
+            }
+        ];
+
+        // حالة التطبيق
+        let cart = {};
+        let currentSearchQuery = '';
+        let currentQuickFilter = 'all';
+        let activeCategoryId = menuData[0].id;
+
+        document.addEventListener('DOMContentLoaded', () => {
+            createEmberSparks();
+            renderCategoryTabs();
+            renderMenuSections();
+            setupSearchListener();
+            setupScrollSpy();
+        });
+
+        /**
+         * توحيد الحروف العربية لتسهيل البحث (أ، إ، آ -> ا | ة -> ه | ي، ى -> ي)
+         */
+        function normalizeArabic(text) {
+            if (!text) return '';
+            return text
+                .toLowerCase()
+                .replace(/[أإآ]/g, 'ا')
+                .replace(/ة/g, 'ه')
+                .replace(/ى/g, 'ي')
+                .replace(/[\u064B-\u065F]/g, '') // إزالة التشكيل
+                .trim();
+        }
+
+        /**
+         * إنشاء جزيئات جمر متطاير ناعم في قسم الهيدر
+         */
+        function createEmberSparks() {
+            const container = document.getElementById('embers-container');
+            if (!container) return;
+            for (let i = 0; i < 16; i++) {
+                const spark = document.createElement('span');
+                spark.className = 'ember-spark';
+                const size = Math.random() * 8 + 4;
+                spark.style.width = `${size}px`;
+                spark.style.height = `${size}px`;
+                spark.style.left = `${Math.random() * 100}%`;
+                spark.style.animationDuration = `${Math.random() * 3.5 + 3.5}s`;
+                spark.style.animationDelay = `${Math.random() * 3.5}s`;
+                container.appendChild(spark);
+            }
+        }
+
+        /**
+         * بناء تبويبات الأقسام بألوان اللوجو البرتقالية والحمراء
+         */
+        function renderCategoryTabs() {
+            const tabsContainer = document.getElementById('category-tabs');
+            tabsContainer.innerHTML = menuData.map((cat, idx) => `
+                <button 
+                    data-cat-target="${cat.id}"
+                    onclick="scrollToCategory('${cat.id}')"
+                    class="cat-tab shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition-all duration-200 border ${
+                        idx === 0 
+                        ? 'wafaa-flame-gradient text-white border-transparent shadow-sm' 
+                        : 'bg-white text-wafaa-espresso border-wafaa-wheatPattern hover:border-wafaa-flame hover:bg-wafaa-beigeLight/60'
+                    }"
+                >
+                    <span>${cat.icon}</span>
+                    <span>${cat.title}</span>
+                </button>
+            `).join('');
+        }
+
+        /**
+         * التمرير السلس إلى القسم المختار
+         */
+        function scrollToCategory(catId) {
+            if (currentQuickFilter !== 'all') {
+                setQuickFilter('all');
+            }
+            setTimeout(() => {
+                const section = document.getElementById(catId);
+                if (!section) return;
+                const navHeight = document.getElementById('menu-nav').offsetHeight + 14;
+                const topPos = section.getBoundingClientRect().top + window.scrollY - navHeight;
+                window.scrollTo({ top: topPos, behavior: 'smooth' });
+                setActiveTab(catId);
+            }, 40);
+        }
+
+        /**
+         * تحديث الزر النشط في شريط الأقسام
+         */
+        function setActiveTab(catId) {
+            if (activeCategoryId === catId) return;
+            activeCategoryId = catId;
+            document.querySelectorAll('.cat-tab').forEach(btn => {
+                const isTarget = btn.getAttribute('data-cat-target') === catId;
+                if (isTarget) {
+                    btn.className = 'cat-tab shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition-all duration-200 border wafaa-flame-gradient text-white border-transparent shadow-sm scale-105';
+                    btn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+                } else {
+                    btn.className = 'cat-tab shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition-all duration-200 border bg-white text-wafaa-espresso border-wafaa-wheatPattern hover:border-wafaa-flame hover:bg-wafaa-beigeLight/60';
+                }
+            });
+        }
+
+        /**
+         * مراقبة التمرير لتحديث القسم النشط تلقائياً (Scroll Spy)
+         */
+        function setupScrollSpy() {
+            window.addEventListener('scroll', () => {
+                const navHeight = document.getElementById('menu-nav').offsetHeight + 65;
+                const scrollPos = window.scrollY + navHeight;
+                for (let i = menuData.length - 1; i >= 0; i--) {
+                    const sec = document.getElementById(menuData[i].id);
+                    if (sec && sec.offsetTop <= scrollPos) {
+                        setActiveTab(menuData[i].id);
+                        break;
+                    }
+                }
+            }, { passive: true });
+        }
+
+        /**
+         * الفلترة السريعة الذكية
+         */
+        function setQuickFilter(filterKey) {
+            currentQuickFilter = filterKey;
+            document.querySelectorAll('.quick-filter-btn').forEach(btn => {
+                const isSelected = btn.getAttribute('data-filter') === filterKey;
+                btn.className = isSelected
+                    ? 'quick-filter-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-extrabold transition border wafaa-flame-gradient text-white border-transparent shadow-xs'
+                    : 'quick-filter-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-extrabold transition border bg-white text-wafaa-espresso border-wafaa-wheatPattern hover:border-wafaa-flame';
+            });
+            renderMenuSections();
+        }
+
+        /**
+         * بناء وعرض جميع أقسام المنيو والأصناف
+         */
+        function renderMenuSections() {
+            const container = document.getElementById('menu-sections');
+            const noResultsEl = document.getElementById('no-results');
+            const normQuery = normalizeArabic(currentSearchQuery);
+
+            let html = '';
+            let totalVisibleItems = 0;
+
+            menuData.forEach(category => {
+                if (currentQuickFilter === 'trays' && category.id !== 'cat-trays') return;
+                if (currentQuickFilter === 'sandwiches' && category.id !== 'cat-sandwiches') return;
+
+                const filteredItems = category.items.filter(item => {
+                    if (currentQuickFilter === 'popular' && !item.popular) return false;
+                    if (currentQuickFilter === 'claypots' && !item.claypot) return false;
+                    if (!normQuery) return true;
+                    
+                    const normName = normalizeArabic(item.name);
+                    const normDesc = normalizeArabic(item.desc);
+                    const normCat = normalizeArabic(category.title);
+                    return normName.includes(normQuery) || normDesc.includes(normQuery) || normCat.includes(normQuery);
+                });
+
+                if (filteredItems.length === 0) return;
+                totalVisibleItems += filteredItems.length;
+
+                const sectionWrapperClass = category.isFeastSection
+                    ? 'scroll-mt-40 bg-gradient-to-br from-[#FFFBF5] via-[#F9EFE0] to-[#F1DFC4] p-4 sm:p-6 rounded-3xl border-2 border-wafaa-orange/70 shadow-md relative overflow-hidden'
+                    : 'scroll-mt-40';
+
+                html += `
+                    <section id="${category.id}" class="${sectionWrapperClass}">
+                        <!-- رأس القسم بتصميم اللوجو والتراث -->
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5 pb-3 border-b-2 border-wafaa-wheatPattern">
+                            <div class="flex items-center gap-3">
+                                <span class="w-12 h-12 rounded-2xl wafaa-flame-gradient text-white flex items-center justify-center text-2xl shadow-md border border-white/40">
+                                    ${category.icon}
+                                </span>
+                                <div>
+                                    <h2 class="text-2xl sm:text-3xl font-black text-wafaa-red flex items-center gap-2">
+                                        <span>${category.title}</span>
+                                        ${category.isClayPot ? `
+                                            <!-- أيقونة طاجن فخار ببخار متحرك -->
+                                            <svg class="w-7 h-7 text-wafaa-flame inline-block" viewBox="0 0 36 32" fill="none">
+                                                <path d="M12 8 C11 5, 14 3, 13 1" stroke="#EA580C" stroke-width="2" stroke-linecap="round" class="animate-steam-line"/>
+                                                <path d="M18 7 C17 4, 20 2, 19 0" stroke="#B91C1C" stroke-width="2" stroke-linecap="round" class="animate-steam-line" style="animation-delay:0.5s"/>
+                                                <path d="M24 8 C23 5, 26 3, 25 1" stroke="#EA580C" stroke-width="2" stroke-linecap="round" class="animate-steam-line" style="animation-delay:1s"/>
+                                                <ellipse cx="18" cy="14" rx="13" ry="3.5" fill="#F59E0B"/>
+                                                <path d="M5 14 C5 24, 10 29, 18 29 C26 29, 31 24, 31 14 Z" fill="#B91C1C"/>
+                                            </svg>
+                                        ` : ''}
+                                    </h2>
+                                    ${category.subtitle ? `<p class="text-xs sm:text-sm text-wafaa-warmBrown font-bold">${category.subtitle}</p>` : ''}
+                                </div>
+                            </div>
+                            ${category.note ? `
+                                <span class="inline-flex items-center gap-1.5 bg-wafaa-red text-white px-3.5 py-1.5 rounded-xl text-xs font-extrabold shadow-xs self-start sm:self-center">
+                                    <i class="fa-solid fa-wheat-awn text-amber-300"></i>
+                                    ${category.note}
+                                </span>
+                            ` : ''}
+                        </div>
+
+                        ${category.banner ? `
+                            <div class="mb-5 wafaa-flame-gradient text-white text-center py-3 px-4 rounded-2xl font-black text-sm sm:text-base shadow-md border border-white/30">
+                                ${category.banner}
+                            </div>
+                        ` : ''}
+
+                        <!-- شبكة الأصناف -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                            ${filteredItems.map(item => renderDishCard(item)).join('')}
+                        </div>
+                    </section>
+                `;
+            });
+
+            container.innerHTML = html;
+
+            if (totalVisibleItems === 0) {
+                noResultsEl.classList.remove('hidden');
+            } else {
+                noResultsEl.classList.add('hidden');
+                observeCards();
+            }
+        }
+
+        /**
+         * بناء كارت الصنف الواحد بشارة السعر المتدرجة بألوان اللوجو
+         */
+        function renderDishCard(item) {
+            const qty = cart[item.id] ? cart[item.id].qty : 0;
+            const tagColors = {
+                'الأكثر طلباً': 'bg-wafaa-orange text-wafaa-espresso',
+                'عروض الصواني': 'bg-wafaa-red text-white',
+                'طواجن وفخار': 'bg-wafaa-flame text-white',
+                'توفير': 'bg-emerald-700 text-white',
+                'مميز': 'bg-wafaa-espresso text-amber-300',
+                'السندوتشات': 'bg-amber-800 text-amber-100'
+            };
+            const tagClass = item.tag ? (tagColors[item.tag] || 'bg-wafaa-flame text-white') : '';
+
+            return `
+                <div id="card-${item.id}" class="reveal-card wafaa-dish-card rounded-2xl p-4 sm:p-5 shadow-xs flex flex-col justify-between relative overflow-hidden">
+                    <!-- زخرفة زاوية دافئة -->
+                    <div class="w-10 h-10 bg-wafaa-orange/15 rounded-bl-3xl absolute top-0 left-0 pointer-events-none"></div>
+
+                    <!-- شارة الصنف المميز -->
+                    ${item.tag ? `
+                        <span class="absolute top-3 left-3 ${tagClass} text-[11px] font-black px-2.5 py-0.5 rounded-full shadow-xs border border-white/40">
+                            ${item.tag}
+                        </span>
+                    ` : ''}
+
+                    <div class="mb-4 ${item.tag ? 'pl-24' : ''}">
+                        <h3 class="font-black text-base sm:text-lg text-wafaa-espresso leading-snug mb-1">
+                            ${item.name}
+                        </h3>
+                        ${item.desc ? `
+                            <p class="text-xs sm:text-sm text-wafaa-warmBrown font-bold leading-relaxed">
+                                ${item.desc}
+                            </p>
+                        ` : ''}
+                    </div>
+
+                    <div class="flex items-center justify-between pt-3 border-t border-dashed border-wafaa-wheatPattern">
+                        <!-- شارة السعر المتدرجة بألوان اللوجو -->
+                        <div class="inline-flex items-baseline gap-1 wafaa-flame-gradient text-white px-3.5 py-1 rounded-xl shadow-xs">
+                            <span class="text-lg sm:text-xl font-black">${item.price}</span>
+                            <span class="text-[11px] font-extrabold text-amber-100">ج.م</span>
+                        </div>
+
+                        <!-- أزرار الإضافة أو التحكم بالكمية -->
+                        <div id="controls-${item.id}">
+                            ${qty === 0 ? `
+                                <button 
+                                    onclick="addToCart('${item.id}')"
+                                    class="inline-flex items-center gap-1.5 bg-wafaa-espresso hover:bg-wafaa-red text-white font-extrabold text-xs sm:text-sm px-4 py-2 rounded-xl shadow-xs transition-all cursor-pointer active:scale-95"
+                                >
+                                    <i class="fa-solid fa-plus text-xs text-wafaa-orange"></i>
+                                    <span>أضف</span>
+                                </button>
+                            ` : `
+                                <div class="inline-flex items-center gap-2 bg-wafaa-red text-white rounded-xl p-1 shadow-sm border border-wafaa-orange">
+                                    <button onclick="updateQty('${item.id}', -1)" class="w-7 h-7 rounded-lg bg-white/15 hover:bg-white/25 flex items-center justify-center font-bold transition" aria-label="تقليل الكمية">
+                                        <i class="fa-solid ${qty === 1 ? 'fa-trash-can text-[11px]' : 'fa-minus text-xs'}"></i>
+                                    </button>
+                                    <span class="font-black text-sm min-w-[20px] text-center">${qty}</span>
+                                    <button onclick="updateQty('${item.id}', 1)" class="w-7 h-7 rounded-lg bg-white/15 hover:bg-white/25 flex items-center justify-center font-bold transition" aria-label="زيادة الكمية">
+                                        <i class="fa-solid fa-plus text-xs"></i>
+                                    </button>
+                                </div>
+                            `}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        /**
+         * أنيميشن ظهور الكروت تدريجياً عند التمرير (IntersectionObserver)
+         */
+        function observeCards() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach((entry, index) => {
+                    if (entry.isIntersecting) {
+                        setTimeout(() => {
+                            entry.target.classList.add('visible');
+                        }, (index % 6) * 45);
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.08 });
+
+            document.querySelectorAll('.reveal-card').forEach(card => observer.observe(card));
+        }
+
+        /**
+         * البحث المباشر في المنيو
+         */
+        function setupSearchListener() {
+            const input = document.getElementById('search-input');
+            const clearBtn = document.getElementById('clear-search');
+
+            input.addEventListener('input', (e) => {
+                currentSearchQuery = e.target.value;
+                clearBtn.classList.toggle('hidden', currentSearchQuery.length === 0);
+                renderMenuSections();
+            });
+
+            clearBtn.addEventListener('click', resetAllFilters);
+        }
+
+        function resetAllFilters() {
+            const input = document.getElementById('search-input');
+            input.value = '';
+            currentSearchQuery = '';
+            document.getElementById('clear-search').classList.add('hidden');
+            setQuickFilter('all');
+        }
+
+        function findItemById(itemId) {
+            for (const cat of menuData) {
+                const found = cat.items.find(i => i.id === itemId);
+                if (found) return found;
+            }
+            return null;
+        }
+
+        /**
+         * إضافة صنف إلى السلة
+         */
+        function addToCart(itemId) {
+            const item = findItemById(itemId);
+            if (!item) return;
+
+            if (!cart[itemId]) {
+                cart[itemId] = { ...item, qty: 1 };
+            } else {
+                cart[itemId].qty += 1;
+            }
+
+            updateCardControls(itemId, true);
+            updateCartUI();
+            showToast(`بالهنا والشفا! تم إضافة "${item.name}" للسلة`);
+        }
+
+        /**
+         * تعديل كمية صنف في السلة
+         */
+        function updateQty(itemId, delta) {
+            if (!cart[itemId]) return;
+            cart[itemId].qty += delta;
+
+            if (cart[itemId].qty <= 0) {
+                delete cart[itemId];
+            }
+
+            updateCardControls(itemId, delta > 0);
+            updateCartUI();
+            renderDrawerItems();
+        }
+
+        /**
+         * تحديث أزرار التحكم داخل كارت الصنف مع أنيميشن نبض
+         */
+        function updateCardControls(itemId, animate = false) {
+            const controlsEl = document.getElementById(`controls-${itemId}`);
+            if (!controlsEl) return;
+
+            const qty = cart[itemId] ? cart[itemId].qty : 0;
+            if (qty === 0) {
+                controlsEl.innerHTML = `
+                    <button 
+                        onclick="addToCart('${itemId}')"
+                        class="inline-flex items-center gap-1.5 bg-wafaa-espresso hover:bg-wafaa-red text-white font-extrabold text-xs sm:text-sm px-4 py-2 rounded-xl shadow-xs transition-all cursor-pointer active:scale-95"
+                    >
+                        <i class="fa-solid fa-plus text-xs text-wafaa-orange"></i>
+                        <span>أضف</span>
+                    </button>
+                `;
+            } else {
+                controlsEl.innerHTML = `
+                    <div class="inline-flex items-center gap-2 bg-wafaa-red text-white rounded-xl p-1 shadow-sm border border-wafaa-orange ${animate ? 'animate-pop' : ''}">
+                        <button onclick="updateQty('${itemId}', -1)" class="w-7 h-7 rounded-lg bg-white/15 hover:bg-white/25 flex items-center justify-center font-bold transition" aria-label="تقليل الكمية">
+                            <i class="fa-solid ${qty === 1 ? 'fa-trash-can text-[11px]' : 'fa-minus text-xs'}"></i>
+                        </button>
+                        <span class="font-black text-sm min-w-[20px] text-center">${qty}</span>
+                        <button onclick="updateQty('${itemId}', 1)" class="w-7 h-7 rounded-lg bg-white/15 hover:bg-white/25 flex items-center justify-center font-bold transition" aria-label="زيادة الكمية">
+                            <i class="fa-solid fa-plus text-xs"></i>
+                        </button>
+                    </div>
+                `;
+            }
+        }
+
+        /**
+         * تحديث شريط السلة العائم والإجمالي
+         */
+        function updateCartUI() {
+            const items = Object.values(cart);
+            const totalCount = items.reduce((sum, item) => sum + item.qty, 0);
+            const totalPrice = items.reduce((sum, item) => sum + (item.price * item.qty), 0);
+
+            const floatingBar = document.getElementById('floating-cart-bar');
+            document.getElementById('cart-badge-count').textContent = totalCount;
+            document.getElementById('cart-bar-total').textContent = `${totalPrice} ج.م`;
+            document.getElementById('drawer-total-price').textContent = `${totalPrice} ج.م`;
+
+            if (totalCount > 0) {
+                floatingBar.classList.remove('translate-y-28', 'opacity-0', 'pointer-events-none');
+            } else {
+                floatingBar.classList.add('translate-y-28', 'opacity-0', 'pointer-events-none');
+            }
+        }
+
+        /**
+         * فتح وإغلاق نافذة السلة الجانبية
+         */
+        function openCartDrawer() {
+            renderDrawerItems();
+            const backdrop = document.getElementById('cart-drawer-backdrop');
+            const drawer = document.getElementById('cart-drawer');
+            backdrop.classList.remove('hidden');
+            setTimeout(() => {
+                backdrop.classList.remove('opacity-0');
+                drawer.classList.remove('-translate-x-full');
+            }, 10);
+        }
+
+        function closeCartDrawer() {
+            const backdrop = document.getElementById('cart-drawer-backdrop');
+            const drawer = document.getElementById('cart-drawer');
+            backdrop.classList.add('opacity-0');
+            drawer.classList.add('-translate-x-full');
+            setTimeout(() => {
+                backdrop.classList.add('hidden');
+            }, 300);
+        }
+
+        /**
+         * عرض الأصناف داخل نافذة السلة
+         */
+        function renderDrawerItems() {
+            const container = document.getElementById('cart-items-container');
+            const formSection = document.getElementById('order-form-section');
+            const items = Object.values(cart);
+
+            if (items.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-10 bg-wafaa-creamCard rounded-2xl border-2 border-dashed border-wafaa-wheatPattern">
+                        <div class="text-4xl mb-2">🧺</div>
+                        <p class="font-black text-wafaa-espresso">سلة طلباتك لسه فاضية</p>
+                        <p class="text-xs text-wafaa-warmBrown mt-1 font-bold">اختار اللي نفسك فيه من منيو مشويات الوفاء وهنجهزهولك فوراً</p>
+                    </div>
+                `;
+                formSection.classList.add('hidden');
+                return;
+            }
+
+            formSection.classList.remove('hidden');
+            container.innerHTML = items.map(item => `
+                <div class="bg-wafaa-creamCard rounded-2xl p-3.5 border border-wafaa-wheatPattern flex items-center justify-between gap-3 shadow-xs">
+                    <div class="flex-1">
+                        <h4 class="font-black text-sm text-wafaa-espresso">${item.name}</h4>
+                        <div class="text-xs text-wafaa-red font-bold mt-0.5">
+                            ${item.price} ج.م × ${item.qty} = <span class="text-sm font-black">${item.price * item.qty} ج.م</span>
+                        </div>
+                    </div>
+                    <div class="inline-flex items-center gap-2 bg-wafaa-beigeLight rounded-xl p-1 border border-wafaa-wheatPattern">
+                        <button onclick="updateQty('${item.id}', -1)" class="w-7 h-7 rounded-lg bg-white text-wafaa-red flex items-center justify-center text-xs font-bold border border-wafaa-wheatPattern" aria-label="تقليل">
+                            <i class="fa-solid ${item.qty === 1 ? 'fa-trash-can' : 'fa-minus'}"></i>
+                        </button>
+                        <span class="font-black text-sm min-w-[18px] text-center">${item.qty}</span>
+                        <button onclick="updateQty('${item.id}', 1)" class="w-7 h-7 rounded-lg wafaa-flame-gradient text-white flex items-center justify-center text-xs font-bold" aria-label="زيادة">
+                            <i class="fa-solid fa-plus"></i>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        /**
+         * بناء نص الفاتورة العربية المنسقة
+         */
+        function buildOrderMessage() {
+            const items = Object.values(cart);
+            const orderType = document.querySelector('input[name="order-type"]:checked')?.value || 'توصيل دليفري';
+            const name = document.getElementById('customer-name').value.trim();
+            const address = document.getElementById('customer-address').value.trim();
+            const notes = document.getElementById('order-notes').value.trim();
+            const totalPrice = items.reduce((sum, item) => sum + (item.price * item.qty), 0);
+
+            let message = `*طلب جديد من منيو مشويات الوفاء* 🔥🏺\n`;
+            message += `*طريقة الطلب:* ${orderType}\n`;
+            message += `--------------------------\n`;
+            items.forEach((item, idx) => {
+                message += `${idx + 1}. *${item.name}* (×${item.qty}) = ${item.price * item.qty} ج.م\n`;
+            });
+            message += `--------------------------\n`;
+            message += `*الإجمالي المطلوب:* ${totalPrice} ج.م\n`;
+
+            if (name) message += `*الاسم:* ${name}\n`;
+            if (address) message += `*العنوان / الترابيزة:* ${address}\n`;
+            if (notes) message += `*ملاحظات للشيف:* ${notes}\n`;
+
+            return message;
+        }
+
+        /**
+         * تجهيز وإرسال الطلب عبر واتساب إلى رقم مطعم الوفاء
+         */
+        function sendWhatsAppOrder() {
+            const items = Object.values(cart);
+            if (items.length === 0) {
+                showToast('اختار أصنافك الأول عشان نبعت الطلب');
+                return;
+            }
+            const message = buildOrderMessage();
+            const phone = '201022245696';
+            const whatsappUrl = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+            window.open(whatsappUrl, '_blank');
+        }
+
+        /**
+         * نسخ نص الطلب إلى الحافظة (باستخدام execCommand لدعم العمل داخل iFrame)
+         */
+        function copyOrderText() {
+            const items = Object.values(cart);
+            if (items.length === 0) {
+                showToast('السلة فاضية مفيش حاجة تتنسخ');
+                return;
+            }
+            const message = buildOrderMessage();
+            const textarea = document.createElement('textarea');
+            textarea.value = message;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                showToast('تم نسخ تفاصيل الطلب بنجاح 📋');
+            } catch (err) {
+                showToast('تعذر نسخ النص');
+            }
+            document.body.removeChild(textarea);
+        }
+
+        /**
+         * عرض رسالة إشعار أنيقة (Toast)
+         */
+        let toastTimeout;
+        function showToast(msg) {
+            const toast = document.getElementById('toast-box');
+            document.getElementById('toast-message').textContent = msg;
+            toast.classList.remove('opacity-0', '-translate-y-4');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('opacity-0', '-translate-y-4');
+            }, 2200);
+        }
+    </script>
+</body>
+</html>
